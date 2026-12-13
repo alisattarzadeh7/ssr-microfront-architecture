@@ -1,0 +1,7 @@
+---
+interface Props { body?: string; error?: string }
+const { body, error } = Astro.props;
+---
+<div class="micro-app-content">
+  {error ? <p role="alert">{error}</p> : body ? <Fragment set:html={body} /> : null}
+</div>

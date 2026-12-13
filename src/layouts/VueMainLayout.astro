@@ -1,0 +1,22 @@
+---
+import SessionHeader from '../components/vue/SessionHeader.vue';
+import '../assets/styles/shell.css';
+
+interface Props { signedIn: boolean }
+const { signedIn } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SSR Microfrontend Architecture</title>
+    <slot name="head" />
+  </head>
+  <body>
+    <SessionHeader signedIn={signedIn} client:load />
+    <main id="main-content"><slot /></main>
+    <footer>Shell composed with Vue</footer>
+  </body>
+  <script>import '../service-worker/registerSw.ts';</script>
+</html>

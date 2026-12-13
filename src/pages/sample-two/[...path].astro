@@ -1,0 +1,25 @@
+---
+import { microAppGateway } from '../../controllers/app-controllers';
+import MicroAppHandler from '../../utils/MicroAppHandler';
+import MicroAppPage from '../../components/MicroAppPage.astro';
+import getContentHash from '../../utils/getContentHash';
+import { getDemoSession } from '../../utils/getDemoSession';
+
+const signedIn = getDemoSession(Astro.request.headers.get('cookie'));
+const result = await new MicroAppHandler(microAppGateway).getApp(Astro.url, Astro.request);
+if (result.isFailure) {
+  const status = (result.error as { response?: { status?: number } }).response?.status;
+  return new Response(status === 404 ? 'Page not found' : 'Upstream unavailable', {
+    status: status === 404 ? 404 : 502,
+  });
+}
+
+const etag = getContentHash({ body: result.value.html.body, appInfo: result.value.appInfo }, signedIn);
+Astro.response.headers.set('Cache-Control', 'private, no-cache');
+Astro.response.headers.set('ETag', etag);
+if (Astro.request.headers.get('if-none-match') === etag) {
+  return new Response(null, { status: 304, headers: { ETag: etag, 'Cache-Control': 'private, no-cache' } });
+}
+---
+<MicroAppPage html={result.value.html} signedIn={signedIn} />
+

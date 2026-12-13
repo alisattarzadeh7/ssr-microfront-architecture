@@ -1,0 +1,10 @@
+node_modules
+dist
+.idea
+.git
+.env*
+!.env.example
+.npmrc
+pnpm-lock.yaml
+android/.gradle
+android/**/build

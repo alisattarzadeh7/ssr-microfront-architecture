@@ -1,0 +1,14 @@
+---
+import MicroAppContent from './MicroAppContent.astro';
+import VueMainLayout from '../layouts/VueMainLayout.astro';
+
+interface Props {
+  html: { head: string; body: string };
+  signedIn: boolean;
+}
+const { html, signedIn } = Astro.props;
+---
+<VueMainLayout signedIn={signedIn}>
+  <Fragment slot="head" set:html={html.head} />
+  <MicroAppContent body={html.body} />
+</VueMainLayout>

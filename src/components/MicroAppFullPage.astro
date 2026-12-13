@@ -1,0 +1,14 @@
+---
+import MicroAppContent from './MicroAppContent.astro';
+import ReactMainLayout from '../layouts/ReactMainLayout.astro';
+
+interface Props {
+  html: { head: string; body: string };
+  signedIn: boolean;
+}
+const { html, signedIn } = Astro.props;
+---
+<ReactMainLayout signedIn={signedIn}>
+  <Fragment slot="head" set:html={html.head} />
+  <MicroAppContent body={html.body} />
+</ReactMainLayout>

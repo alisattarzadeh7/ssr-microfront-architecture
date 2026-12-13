@@ -1,0 +1,5 @@
+{
+  "appId": "dev.example.microfrontshell",
+  "appName": "SSR Microfrontend Architecture",
+  "server": { "url": "http://10.0.2.2:3333", "cleartext": true }
+}
